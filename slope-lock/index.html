@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slope Lock help · Tangent Civil</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Tangent <span>Civil</span></a>
+  <nav><a href="./">Slope Lock help</a><a href="../privacy.html">Privacy</a></nav>
+</header>
+
+<h1>Slope Lock for Civil 3D</h1>
+<p>Slope Lock holds the grade between two points on a feature line. Edit one end, by grip, Quick Elevation Edit, Raise/Lower or the Elevation Editor, and the other end moves to keep the grade. Points in between are put on the grade line. Locks are saved on the feature line, and the padlocks, grade tags and elevations are screen-only markers that are never drawn into your drawing.</p>
+<p>For Civil 3D 2025, 2026 and 2027.</p>
+
+<h2>Getting started</h2>
+<ol>
+  <li>Install Slope Lock from the Autodesk App Store and start Civil 3D. The command line says <em>Slope Lock loaded</em>. Slope Lock buttons appear on the <strong>Add-ins</strong> tab and on a <strong>Tangent Civil</strong> tab.</li>
+  <li><strong>Lock a grade.</strong> Click <em>Lock Slope</em> (or type <code>FLLOCK</code>), pick a feature line, then pick two points on it. The segment gets a green band and a closed padlock.</li>
+  <li><strong>Edit one end.</strong> Grip-edit its elevation, and the other end follows to keep the grade. Press <code>U</code> and both go back in one step.</li>
+  <li><strong>Pin a point.</strong> Click the open padlock on a vertex to hold its elevation. A lock that ends at a pinned point moves its other end instead, and an edit that would move a pinned point is refused. Click the padlock again to free the point.</li>
+</ol>
+
+<h2>How it behaves</h2>
+<ul>
+  <li><strong>Chains.</strong> Several locks in a row follow one another along the line.</li>
+  <li><strong>Surfaces.</strong> An end can be tied to a surface (plus an offset) and follows the surface when it changes.</li>
+  <li><strong>Conflicts.</strong> When a lock can't be kept (for example, both ends pinned and one is edited), Slope Lock keeps your edit, turns the lock red and says why. It never writes an elevation it isn't sure of. Fix the cause, then run <code>FLLOCKREFRESH</code>.</li>
+  <li><strong>Typed grades.</strong> A grade typed with Quick Elevation Edit over a locked segment is refused and the line is put back. On a free segment next to a lock, the lock follows.</li>
+  <li><strong>Changes.</strong> After each edit, orange marks show what moved: the old grade, the old elevation and how far each point was raised or lowered. They clear on Undo, and <em>Hold Changes</em> keeps them on screen.</li>
+  <li><strong>Shared points.</strong> Where two feature lines of a site meet at a vertex, a pin on one holds the point for both.</li>
+  <li><strong>Elevation Editor.</strong> Edits there are followed too, but each follow-up is its own Undo step.</li>
+</ul>
+
+<h2>Commands</h2>
+<table>
+  <tr><td><code>FLLOCK</code></td><td>Add a lock between two points</td></tr>
+  <tr><td><code>FLUNLOCK</code></td><td>Remove a lock</td></tr>
+  <tr><td><code>FLLOCKLIST</code></td><td>List the locks and pins on a line</td></tr>
+  <tr><td><code>FLLOCKMANAGER</code></td><td>The Lock Manager palette</td></tr>
+  <tr><td><code>FLLOCKCHECK</code></td><td>Check every lock without changing anything</td></tr>
+  <tr><td><code>FLLOCKREFRESH</code></td><td>Re-apply a lock that is in conflict (red)</td></tr>
+  <tr><td><code>FLLOCKTOGGLE</code></td><td>Pause and resume automatic following</td></tr>
+  <tr><td><code>FLLOCKSYMBOLS</code>, <code>FLLOCKSLOPES</code>, <code>FLLOCKELEVS</code></td><td>Show or hide padlocks, grade tags and node elevations</td></tr>
+  <tr><td><code>FLLOCKMARKERS</code></td><td>Markers on all lines or on the selected ones only</td></tr>
+  <tr><td><code>FLLOCKCHANGES</code></td><td>Turn the orange change marks on or off</td></tr>
+  <tr><td><code>FLLOCKCOLORS</code></td><td>Choose marker colors (saved on your PC, not in the drawing)</td></tr>
+  <tr><td><code>FLLOCKNEARMISS</code></td><td>How close two points of different lines must be to show as a near miss</td></tr>
+  <tr><td><code>FLLOCKREPORT</code></td><td>Write a problem report file to email us</td></tr>
+  <tr><td><code>FLLOCKABOUT</code></td><td>Version, licence state and contact</td></tr>
+</table>
+
+<h2>Trial and subscription</h2>
+<p>Slope Lock works fully for 30 days from its first run on a computer. After that it needs a subscription from the Autodesk App Store, checked against the Autodesk account Civil 3D is signed in with. A good check lasts 30 days, so you can work offline, with 7 more days of grace after that. Without a subscription, commands that change the drawing explain how to subscribe and do nothing else. Locks already in your drawings are never touched.</p>
+
+<h2>Uninstall</h2>
+<p>Uninstall Slope Lock from the Autodesk App Store's installer, or from Windows' installed apps list. Locks stay saved in your drawings and do nothing until Slope Lock is installed again. Your settings are in <code>%LocalAppData%\SlopeLock</code>, which you can delete.</p>
+
+<h2>Support</h2>
+<p>Run <code>FLLOCKREPORT</code> in the drawing where something went wrong. Then email the file it writes, with the drawing if you can share it, to <a href="mailto:tangentcivil@gmail.com">tangentcivil@gmail.com</a>. If a lock ever puts a wrong elevation on a point, we want to hear about it first. See the <a href="../privacy.html">privacy policy</a> for what Slope Lock keeps and sends.</p>
+
+<footer>
+  Tangent Civil. Autodesk and Civil 3D are registered trademarks or trademarks of Autodesk, Inc. Tangent Civil is not affiliated with or endorsed by Autodesk.
+</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Tangent Civil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./">Tangent <span>Civil</span></a>
+  <nav><a href="slope-lock/">Slope Lock help</a><a href="privacy.html">Privacy</a></nav>
+</header>
+
+<h1>Privacy policy</h1>
+<p class="muted">Applies to Slope Lock for Civil 3D and this website. Effective 11 December 2026.</p>
+
+<p>Slope Lock runs on your own computer, inside Civil 3D. It has no analytics or usage tracking and no advertising, and it sends nothing about you or your drawings to Tangent Civil. This page lists everything it keeps and the one thing it sends.</p>
+
+<h2>What Slope Lock sends</h2>
+<p>When Civil 3D starts, unless a recent check is still good, the paid version asks Autodesk's App Store whether your copy is licensed. It sends two values to <code>apps.autodesk.com</code> over HTTPS: the Autodesk user id that Civil 3D is signed in with (the <code>ONLINEUSERID</code> system variable, an internal Autodesk id, not your name or email) and Slope Lock's app id. Autodesk answers yes or no. Autodesk's own privacy statement covers that request. Beta builds make no network request at all.</p>
+
+<h2>What Slope Lock keeps on your computer</h2>
+<p>All of it is in <code>%LocalAppData%\SlopeLock</code>, and none of it leaves your computer:</p>
+<table>
+  <tr><th>File</th><th>What is in it</th></tr>
+  <tr><td><code>entitlement.json</code></td><td>The date Slope Lock first ran on this computer, the date of the last successful licence check, and a one-way SHA-256 hash of your Autodesk user id (not the id itself).</td></tr>
+  <tr><td><code>colors.json</code></td><td>The marker colors you chose, if you changed them.</td></tr>
+  <tr><td><code>ribbon.log</code>, <code>loader.log</code></td><td>Technical notes on loading the ribbon and, in office installs, the shared-folder loader. No drawing content.</td></tr>
+  <tr><td><code>reports\</code></td><td>Only when you run <code>FLLOCKREPORT</code>: a text file with the build, your Civil 3D version, the drawing's file name, the locks in that drawing and the note you typed. It is sent to us only if you choose to email it.</td></tr>
+</table>
+<p>The locks themselves are saved in your drawing, on the feature lines they belong to, and go wherever the drawing goes.</p>
+
+<h2>If you buy Slope Lock</h2>
+<p>Autodesk's App Store and PayPal handle the purchase. As the publisher, Tangent Civil receives what they pass on to publishers: the buyer's name and email address and the payment details of the order (never card numbers). We use these only to bill, support and contact customers about Slope Lock. We do not sell or share them.</p>
+
+<h2>If you email us</h2>
+<p>We use your email address and what you send, including any report file or drawing, only to answer you and to fix Slope Lock. A drawing you send is deleted once the problem is fixed, or sooner if you ask.</p>
+
+<h2>This website</h2>
+<p>This site is static pages hosted by GitHub Pages. It sets no cookies and has no analytics. GitHub may log visitors' IP addresses for security, under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+
+<h2>Other services</h2>
+<p>The services named above (Autodesk, PayPal, GitHub) are the only ones involved. Each handles data under its own privacy policy, and we choose services that protect data at least as well as this policy does.</p>
+
+<h2>Keeping and deleting data</h2>
+<ul>
+  <li><strong>On your computer:</strong> delete the <code>%LocalAppData%\SlopeLock</code> folder at any time. Uninstalling Slope Lock and deleting that folder removes everything it kept.</li>
+  <li><strong>With us:</strong> customer and support records are kept while you are a customer and for as long as tax and accounting rules require afterwards. Ask, and we will delete whatever the law lets us delete and tell you what we have to keep.</li>
+  <li><strong>Withdrawing consent:</strong> stop using Slope Lock and uninstall it. To have your data deleted, email us.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>Questions or deletion requests: <a href="mailto:tangentcivil@gmail.com">tangentcivil@gmail.com</a>. If this policy changes, the new version is posted here with a new effective date.</p>
+
+<footer>
+  Tangent Civil. Autodesk and Civil 3D are registered trademarks or trademarks of Autodesk, Inc. Tangent Civil is not affiliated with or endorsed by Autodesk.
+</footer>
+</body>
+</html>
